@@ -1,0 +1,8 @@
+# SpriteUpscaler - Dépendances Python
+# Créateur: Khyri
+
+# Interface graphique
+PyQt6>=6.4.0
+
+# Traitement d'images
+Pillow>=9.0.0
