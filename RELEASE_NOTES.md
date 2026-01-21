@@ -1,43 +1,43 @@
 # SpriteUpscaler v1.1.0
 
-## Première release !
+## First Release!
 
-Outil d'upscaling de sprites en batch utilisant l'IA Real-ESRGAN.
+Batch sprite upscaling tool powered by Real-ESRGAN AI.
 
-### Fonctionnalités
+### Features
 
-- **Upscaling IA** avec Real-ESRGAN (via upscayl-ncnn)
-- **Détection automatique** de la couleur de fond de chaque sprite
-- **Suppression du halo** : élimine le contour coloré résiduel
-- **Double upscaling** (2 passes) pour une qualité maximale
-- **Mode TTA** (Test-Time Augmentation) pour de meilleurs résultats
-- **Gestion de la transparence** : conversion automatique couleur unie ↔ canal alpha
-- **Interface moderne** avec thème sombre (PyQt6)
-- **Prévisualisation** avant/après en temps réel
+- **AI Upscaling** with Real-ESRGAN (via upscayl-ncnn)
+- **Auto Background Detection** for each sprite individually
+- **Color Fringe Removal** eliminates residual colored outline around sprites
+- **Double Upscaling** (2 passes) for maximum quality
+- **TTA Mode** (Test-Time Augmentation) for better results
+- **Transparency Handling** automatic solid color ↔ alpha channel conversion
+- **Modern UI** with dark theme (PyQt6)
+- **Live Preview** before/after comparison
 
-### Modèles IA inclus
+### Included AI Models
 
-| Modèle | Description |
-|--------|-------------|
-| Ultrasharp 4x | Netteté maximale (recommandé pour sprites) |
-| High Fidelity 4x | Haute fidélité aux détails |
+| Model | Description |
+|-------|-------------|
+| Ultrasharp 4x | Maximum sharpness (recommended for sprites) |
+| High Fidelity 4x | High detail fidelity |
 
-D'autres modèles disponibles sur [upscayl/custom-models](https://github.com/upscayl/custom-models)
+More models available at [upscayl/custom-models](https://github.com/upscayl/custom-models)
 
 ### Installation
 
-1. Télécharger le ZIP ci-dessous
-2. Extraire dans un dossier
-3. Installer les dépendances : `pip install -r requirements.txt`
-4. Lancer : `python src/main.py` ou double-clic sur `run.bat`
+1. Download the ZIP below
+2. Extract to a folder
+3. Install dependencies: `pip install -r requirements.txt`
+4. Run: `python src/main.py` or double-click `run.bat`
 
-### Configuration requise
+### Requirements
 
 - Windows 10/11
 - Python 3.10+
-- GPU compatible Vulkan (recommandé)
+- Vulkan-compatible GPU (recommended)
 
-### Crédits
+### Credits
 
-- **Développeur** : [Khyri](https://www.youtube.com/@Khyri_Chan)
-- **Upscaling IA** : [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN
+- **Developer**: [Khyri](https://www.youtube.com/@Khyri_Chan)
+- **AI Upscaling**: [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN

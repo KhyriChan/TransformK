@@ -1,144 +1,145 @@
 # SpriteUpscaler
 
-Outil d'upscaling de sprites en batch avec gestion automatique de la transparence.
+Batch sprite upscaling tool with AI-powered background detection and color fringe removal.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
 ![PyQt6](https://img.shields.io/badge/PyQt6-6.4+-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## Fonctionnalités
+## Features
 
-- **Upscaling IA** avec Real-ESRGAN (via upscayl-ncnn)
-- **Traitement batch** de dossiers complets
-- **Détection automatique** de la couleur de fond de chaque sprite
-- **Suppression du halo** : élimine le contour coloré autour des sprites
-- **Double upscaling** (2 passes) pour une qualité maximale
-- **Mode TTA** (Test-Time Augmentation) pour de meilleurs résultats
-- **Gestion de la transparence** : conversion automatique couleur unie ↔ canal alpha
-- **Interface moderne** avec thème sombre (PyQt6)
-- **Prévisualisation** avant/après en temps réel
+- **AI Upscaling** with Real-ESRGAN (via upscayl-ncnn)
+- **Batch Processing** of entire folders
+- **Auto Background Detection** for each sprite individually
+- **Color Fringe Removal** eliminates residual colored outline around sprites
+- **Double Upscaling** (2 passes) for maximum quality
+- **TTA Mode** (Test-Time Augmentation) for better results
+- **Transparency Handling** automatic solid color ↔ alpha channel conversion
+- **Modern UI** with dark theme (PyQt6)
+- **Live Preview** before/after comparison
 
-## Captures d'écran
+## Screenshots
 
-*À venir*
+*Coming soon*
 
 ## Installation
 
-### Prérequis
+### Requirements
 
-- Python 3.10 ou supérieur
-- GPU compatible Vulkan (recommandé pour les performances)
+- Python 3.10 or higher
+- Vulkan-compatible GPU (recommended for performance)
 
-### Installation des dépendances
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Lancement
+### Run
 
 ```bash
 python src/main.py
 ```
 
-Ou double-cliquez sur `run.bat` (Windows).
+Or double-click `run.bat` (Windows).
 
-## Utilisation
+## Usage
 
-1. **Sélectionner** le dossier d'entrée contenant vos sprites
-2. **Sélectionner** le dossier de sortie
-3. **Configurer** les paramètres :
-   - Modèle IA (Ultrasharp recommandé)
-   - Échelle finale (2x, 3x, 4x)
-   - Mode TTA (meilleure qualité)
-   - Double Upscayl (2 passes)
-   - Détection auto du fond (recommandé)
-4. **Charger** les fichiers
-5. **Démarrer** le traitement
+1. **Select** the input folder containing your sprites
+2. **Select** the output folder
+3. **Configure** settings:
+   - AI Model (Ultrasharp recommended)
+   - Final scale (2x, 3x, 4x)
+   - TTA Mode (better quality)
+   - Double Upscaling (2 passes)
+   - Auto background detection (recommended)
+   - Color fringe removal
+4. **Load** files
+5. **Start** processing
 
-## Formats supportés
+## Supported Formats
 
-### Entrée
+### Input
 - BMP, PNG, JPG, JPEG
 
-### Sortie
-- PNG (avec canal alpha pour la transparence)
-- BMP (avec couleur de fond restaurée)
+### Output
+- PNG (with alpha channel for transparency)
+- BMP (with background color restored)
 
-## Workflow de traitement
+## Processing Workflow
 
 ```
-1. Sprite original (ex: fond rouge)
+1. Original sprite (e.g., red background)
        ↓
-2. Détection automatique de la couleur de fond
+2. Auto-detect background color
        ↓
-3. Conversion en PNG avec transparence (rouge → alpha)
+3. Convert to PNG with transparency (red → alpha)
        ↓
-4. Upscaling x4 (passe 1) + TTA
+4. Upscale x4 (pass 1) + TTA
        ↓
-5. Upscaling x4 (passe 2) = x16 total
+5. Upscale x4 (pass 2) = x16 total
        ↓
-6. Redimensionnement à l'échelle finale (ex: x3)
+6. Resize to final scale (e.g., x3)
        ↓
-7. Suppression du halo coloré (defringe)
+7. Remove color fringe (defringe)
        ↓
-8. Export PNG (avec alpha) + BMP (fond restauré)
+8. Export PNG (with alpha) + BMP (background restored)
 ```
 
-## Structure du projet
+## Project Structure
 
 ```
 SpriteUpscaler/
 ├── src/
-│   ├── main.py              # Point d'entrée
+│   ├── main.py              # Entry point
 │   ├── ui/
-│   │   ├── main_window.py   # Fenêtre principale
-│   │   └── widgets.py       # Widgets personnalisés
+│   │   ├── main_window.py   # Main window
+│   │   └── widgets.py       # Custom widgets
 │   ├── core/
-│   │   ├── upscaler.py      # Wrapper upscayl CLI
-│   │   ├── image_converter.py  # Conversion + détection fond
-│   │   └── batch_processor.py  # Traitement batch
+│   │   ├── upscaler.py      # Upscayl CLI wrapper
+│   │   ├── image_converter.py  # Conversion + background detection
+│   │   └── batch_processor.py  # Batch processing
 │   └── utils/
-│       ├── config.py        # Gestion configuration
-│       └── constants.py     # Constantes
+│       ├── config.py        # Settings management
+│       └── constants.py     # Constants
 ├── bin/
-│   ├── upscayl-bin.exe      # Binaire upscayl
-│   └── models/              # Modèles IA
+│   ├── upscayl-bin.exe      # Upscayl binary
+│   └── models/              # AI models
 ├── requirements.txt
 ├── run.bat
 └── README.md
 ```
 
-## Modèles IA inclus
+## Included AI Models
 
-| Modèle | Description |
-|--------|-------------|
-| Ultrasharp 4x | Netteté maximale (recommandé pour sprites) |
-| High Fidelity 4x | Haute fidélité aux détails |
+| Model | Description |
+|-------|-------------|
+| Ultrasharp 4x | Maximum sharpness (recommended for sprites) |
+| High Fidelity 4x | High detail fidelity |
 
-### Télécharger d'autres modèles
+### Download More Models
 
-D'autres modèles sont disponibles sur [upscayl/custom-models](https://github.com/upscayl/custom-models) :
+More models available at [upscayl/custom-models](https://github.com/upscayl/custom-models):
 
-- **Remacri 4x** - Bon équilibre qualité/netteté
-- **Digital Art 4x** - Optimisé pour l'art numérique
-- **Ultramix Balanced 4x** - Équilibré
-- **4xNomos8kSC** - Très haute qualité
-- Et bien d'autres...
+- **Remacri 4x** - Good balance of quality/sharpness
+- **Digital Art 4x** - Optimized for digital art
+- **Ultramix Balanced 4x** - Balanced
+- **4xNomos8kSC** - Very high quality
+- And many more...
 
-**Installation :** Téléchargez les fichiers `.bin` et `.param` et placez-les dans le dossier `bin/models/`
+**Installation:** Download the `.bin` and `.param` files and place them in the `bin/models/` folder.
 
-## Crédits
+## Credits
 
-- **Créateur** : Khyri
-- **Upscaling IA** : [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN
-- **Interface** : PyQt6
-- **Traitement d'images** : Pillow
+- **Developer**: [Khyri](https://www.youtube.com/@Khyri_Chan)
+- **AI Upscaling**: [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN
+- **UI Framework**: PyQt6
+- **Image Processing**: Pillow
 
-## Licence
+## License
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-## Contribuer
+## Contributing
 
-Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou une pull request.
+Contributions are welcome! Feel free to open an issue or pull request.
